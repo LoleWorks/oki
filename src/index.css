@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --gold: #C49A2A;
+  --gold-l: #DDB84A;
+  --gold-bright: #F0C84A;
+  --gold-dim: rgba(196,154,42,0.15);
+  --cream: #EFF8FF;
+  --cream-dark: #DBEAFE;
+  --navy: #0C4A6E;
+  --navy-m: #0F5A80;
+  --navy-deep: #072B42;
+  --navy-card: #0D4060;
+  --white: #fff;
+  --text-m: #1E3A5F;
+  --text-l: #4A7BA7;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.10);
+  --gold-glass: rgba(196,154,42,0.07);
+  --gold-border: rgba(196,154,42,0.22);
+  --sky: #0EA5E9;
+  --sky-light: #BAE6FD;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy-deep); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+a { text-decoration: none; }
+
+/* ── Keyframes ─────────────────────────────────────── */
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes planeFloat {
+  0%,100% { transform: rotate(-5deg) translateY(0px); }
+  50%      { transform: rotate(-4.3deg) translateY(-22px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes pulseRing {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes rotateGlobe {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes gradientShift {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes floatY {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ── Dot-grid pattern (used in dark sections) ──────── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(196,154,42,0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Gold gradient text ──────────────────────────────*/
+.gold-text {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Global responsive typography ───────────────────*/
+@media (max-width: 640px) {
+  html { font-size: 15px; }
+}
+
+/* ── Section inner max-width (prevents ultra-wide stretch) */
+.section-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Grain overlay ───────────────────────────────────*/
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
